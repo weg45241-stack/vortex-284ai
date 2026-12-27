@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <title>VORTEX AI — твоя рабочая среда</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%237b59dd'/%3E%3Cpath d='M13 10h4v20h-4zm10 0h4v20h-4zM7 18h26v4H7z' fill='white' transform='rotate(-22 20 20)'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="VORTEX AI — главная">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>VORTEX<span class="brand-ai">AI</span></span>
+        </a>
+
+        <button class="workspace-switcher" type="button">
+          <span class="workspace-icon">V</span>
+          <span class="workspace-copy"><strong>Моё пространство</strong><small>Личный аккаунт</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+
+        <div class="nav-label">РАБОЧАЯ СРЕДА</div>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <button class="nav-item" data-view="projects"><span class="nav-icon">▦</span> Проекты <span class="nav-count">2</span></button>
+          <button class="nav-item active" data-view="ai"><span class="nav-icon">✳</span> AI <span class="nav-live"></span></button>
+          <button class="nav-item" data-view="codex"><span class="nav-icon">⌘</span> Кодекс <span class="lock-mini">⌑</span></button>
+        </nav>
+
+        <div class="nav-label chat-label">НЕДАВНИЕ ЧАТЫ <button id="add-chat-small" class="plus-button" aria-label="Добавить чат">+</button></div>
+        <div id="chat-list" class="chat-list"></div>
+
+        <div class="sidebar-bottom">
+          <div class="usage-card">
+            <div class="usage-top"><span class="usage-spark">✦</span><strong>VORTEX Preview</strong></div>
+            <p>Интерфейс в режиме предварительного просмотра</p>
+            <div class="usage-meter"><span></span></div>
+            <small>Подключите AI-модель, чтобы начать</small>
+          </div>
+          <button class="profile-button" type="button">
+            <span class="profile-avatar">V</span>
+            <span class="profile-copy"><strong>Гость</strong><small>Личное пространство</small></span>
+            <span class="profile-more">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumbs"><span id="breadcrumb-main">AI</span><span class="crumb-separator">/</span><span id="breadcrumb-current">Новый чат</span></div>
+          <div class="topbar-actions">
+            <button class="preview-pill" id="connect-api" type="button"><span></span><span id="api-status-label">AI НЕ ПОДКЛЮЧЁН</span></button>
+            <button class="icon-button" type="button" aria-label="Уведомления">♧</button>
+            <button class="help-button" type="button" id="help-button"><span>?</span> Помощь</button>
+          </div>
+        </header>
+
+        <section id="view-ai" class="view ai-view">
+          <div id="welcome-screen" class="welcome-screen">
+            <div class="hero-orb" aria-hidden="true">
+              <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+              <div class="orb-core"><span class="orb-glyph">✳</span></div>
+              <span class="orb-dot dot-one"></span><span class="orb-dot dot-two"></span><span class="orb-dot dot-three"></span>
+            </div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ИНТЕЛЛЕКТУАЛЬНАЯ РАБОЧАЯ СРЕДА <span class="eyebrow-line"></span></div>
+            <h1>Мечтай масштабно.<br /><span>Создавай с VORTEX.</span></h1>
+            <p class="hero-description">От идеи до результата — начни с задачи, а VORTEX поможет разобраться, спланировать и сделать следующий шаг.</p>
+            <div class="prompt-grid">
+              <button class="prompt-card" data-prompt="Помоги превратить мою идею в чёткий план действий"><span class="prompt-icon icon-violet">✧</span><span><strong>Разложить идею</strong><small>Преврати мысль в план</small></span><span class="card-arrow">↗</span></button>
+              <button class="prompt-card" data-prompt="Помоги написать и проверить код для моего проекта"><span class="prompt-icon icon-blue">⌘</span><span><strong>Работать с кодом</strong><small>Разобраться и исправить</small></span><span class="card-arrow">↗</span></button>
+              <button class="prompt-card" data-prompt="Проанализируй задачу и предложи лучший вариант решения"><span class="prompt-icon icon-orange">◈</span><span><strong>Разобрать задачу</strong><small>Найти решение по шагам</small></span><span class="card-arrow">↗</span></button>
+              <button class="prompt-card" data-prompt="Помоги написать текст:"><span class="prompt-icon icon-green">✎</span><span><strong>Создать текст</strong><small>Начать с черновика</small></span><span class="card-arrow">↗</span></button>
+            </div>
+          </div>
+          <div id="conversation" class="conversation hidden"></div>
+          <div class="composer-wrap">
+            <form id="composer-form" class="composer">
+              <textarea id="message-input" rows="1" placeholder="Спроси что угодно или опиши задачу..." aria-label="Сообщение для AI"></textarea>
+              <div class="composer-footer">
+                <div class="composer-tools">
+                  <button type="button" class="tool-button" id="attach-button" aria-label="Добавить файл">＋ <span>Добавить</span></button>
+                  <span class="tool-divider"></span>
+                  <button type="button" class="mode-button"><span class="mode-spark">✦</span> Обычный режим <span class="tiny-chevron">⌄</span></button>
+                </div>
+                <div class="send-area"><span class="enter-hint">Enter ↵</span><button class="send-button" type="submit" aria-label="Отправить сообщение">↑</button></div>
+              </div>
+            </form>
+            <div class="composer-disclaimer">Подключи OpenAI API через кнопку статуса. Не отправляй ключ в чат.</div>
+          </div>
+        </section>
+
+        <section id="view-projects" class="view projects-view hidden">
+          <div class="page-heading">
+            <div><div class="eyebrow left-eyebrow"><span class="status-dot"></span> ТВОЯ РАБОЧАЯ СРЕДА</div><h1>Проекты</h1><p>Собери идеи, задачи и материалы в одном месте.</p></div>
+            <button class="primary-button" id="create-project"><span>＋</span> Новый проект</button>
+          </div>
+          <div class="project-toolbar"><span id="project-count">2 проекта</span><button class="sort-button">Недавно изменённые <span>⌄</span></button></div>
+          <div id="project-grid" class="project-grid">
+            <article class="project-card project-violet" data-project="Личный сайт">
+              <div class="project-card-top"><span class="project-symbol">◈</span><button class="more-button" aria-label="Дополнительные действия">···</button></div>
+              <div class="project-card-content"><span class="project-tag">РАЗРАБОТКА</span><h2>Личный сайт</h2><p>Моё портфолио и цифровое пространство</p></div>
+              <div class="project-card-bottom"><span><i class="avatar-dot purple"></i> Обновлён сегодня</span><span class="project-open">↗</span></div>
+            </article>
+            <article class="project-card project-cyan" data-project="Новая идея">
+              <div class="project-card-top"><span class="project-symbol">✧</span><button class="more-button" aria-label="Дополнительные действия">···</button></div>
+              <div class="project-card-content"><span class="project-tag">ИДЕИ</span><h2>Новая идея</h2><p>Место для планов, заметок и вдохновения</p></div>
+              <div class="project-card-bottom"><span><i class="avatar-dot cyan"></i> Обновлён вчера</span><span class="project-open">↗</span></div>
+            </article>
+            <button class="new-project-card" id="new-project-card"><span>＋</span><strong>Создать проект</strong><small>Начни с чистого листа</small></button>
+          </div>
+          <div class="project-note"><span>✦</span> Проекты хранятся только в этом браузере и пока не синхронизируются.</div>
+        </section>
+
+        <section id="view-codex" class="view codex-view hidden">
+          <div class="codex-lock-card">
+            <div class="lock-illustration"><div class="lock-halo"></div><div class="lock-body"><span>⌑</span></div><i class="lock-star star-a">✦</i><i class="lock-star star-b">✧</i><i class="lock-star star-c">·</i></div>
+            <span class="codex-label"><span></span> ЛИЧНОЕ ПРОСТРАНСТВО</span>
+            <h1>Кодекс <span>закрыт</span></h1>
+            <p class="codex-description">Твоя приватная рабочая зона для кода и серьёзных задач. Войди в аккаунт, чтобы продолжить.</p>
+            <form id="login-form" class="login-form">
+              <label for="email">Электронная почта</label>
+              <div class="input-shell"><span>✉</span><input id="email" type="email" placeholder="name@example.com" autocomplete="email" required /></div>
+              <label for="password">Пароль</label>
+              <div class="input-shell"><span>♙</span><input id="password" type="password" placeholder="Введи пароль" autocomplete="current-password" required /><button type="button" id="toggle-password" aria-label="Показать пароль">◉</button></div>
+              <button class="login-button" type="submit">Войти в Кодекс <span>→</span></button>
+            </form>
+            <div class="secure-note"><span>♢</span> Демо-экран. Настоящий защищённый вход требует серверной авторизации.</div>
+            <button class="google-button" id="google-login" type="button"><span class="google-g">G</span> Продолжить с Google <span class="soon-tag">СКОРО</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="project-dialog" class="project-dialog">
+      <form method="dialog" id="project-form">
+        <div class="dialog-top"><div><span class="dialog-eyebrow">НОВОЕ ПРОСТРАНСТВО</span><h2>Создать проект</h2></div><button class="dialog-close" aria-label="Закрыть">×</button></div>
+        <label for="project-name">Название проекта</label><input id="project-name" maxlength="48" placeholder="Например, мой новый проект" required />
+        <label for="project-description">Короткое описание <span>(необязательно)</span></label><textarea id="project-description" maxlength="120" rows="2" placeholder="Что ты хочешь создать?"></textarea>
+        <button class="primary-button dialog-submit" type="submit">Создать проект <span>→</span></button>
+      </form>
+    </dialog>
+    <dialog id="api-dialog" class="project-dialog api-dialog">
+      <form id="api-form">
+        <div class="dialog-top"><div><span class="dialog-eyebrow">ПОДКЛЮЧЕНИЕ МОДЕЛИ</span><h2>OpenAI API</h2></div><button class="dialog-close" id="api-dialog-close" type="button" aria-label="Закрыть">×</button></div>
+        <p class="api-dialog-info">Создай API-ключ в <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">кабинете OpenAI</a> и вставь его сюда. API оплачивается отдельно от подписки ChatGPT.</p>
+        <label for="api-key">Секретный API-ключ</label>
+        <div class="input-shell api-key-shell"><span>⚿</span><input id="api-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" required /></div>
+        <p class="api-security-note">Ключ передаётся серверу по HTTPS и хранится только в памяти сервера — не в браузере и не в истории. Он сбросится при перезапуске сервера. Не делись ссылкой на приложение.</p>
+        <button class="primary-button dialog-submit" type="submit">Подключить OpenAI <span>→</span></button>
+        <button class="disconnect-button" id="disconnect-api" type="button">Отключить ключ на сервере</button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
